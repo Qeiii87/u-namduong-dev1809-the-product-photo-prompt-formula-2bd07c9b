@@ -42,6 +42,14 @@ const example =
 
 const entry = `${formula}\n\n${example}`;
 
+// Slot guard: every photographic decision must stay locked as a
+// labelled slot, or the formula stops being reusable as written.
+for (const slot of ["PRODUCT", "ANGLE", "BACKGROUND", "LIGHTING", "LENS", "STYLE"]) {
+  if (!formula.includes(`[${slot}:`)) {
+    throw new Error(`Formula is missing its ${slot} slot.`);
+  }
+}
+
 // Gate guard: 1-780 UTF-8 characters and under 120 words.
 const words = entry.split(/\s+/).filter(Boolean).length;
 if (entry.length < 1 || entry.length > 780 || words >= 120) {
